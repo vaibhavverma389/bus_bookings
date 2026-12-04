@@ -83,7 +83,85 @@
   color: #155724;
 }
 
-.mybookings-container .status.rejected {
+.mybookings-container .status.rejected,
+.mybookings-container .status.failed,
+.mybookings-container .status.cancelled {
   background-color: #f8d7da;
   color: #721c24;
+}
+
+.mybookings-container .status.confirmed,
+.mybookings-container .status.boarded {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.mybookings-container .status.not_boarded,
+.mybookings-container .status.held {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.mybookings-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ticket-code-pill {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mybookings-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ticket-download-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  color: #04111f;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ticket-download-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.booking-cancel-btn {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.mybookings-empty,
+.mybookings-error {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.mybookings-error {
+  color: #fca5a5 !important;
 }
