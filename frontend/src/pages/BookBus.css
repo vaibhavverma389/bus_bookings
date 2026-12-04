@@ -176,6 +176,82 @@
   color: #4facfe;
 }
 
+.hold-timer-banner {
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #e0f2fe;
+  text-align: center;
+  font-size: 0.96rem;
+}
+
+.booking-form-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.booking-field input,
+.booking-field select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(2, 6, 23, 0.65);
+  color: #ffffff;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+  border-color: #38bdf8;
+}
+
+.booking-error-msg {
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem !important;
+}
+
+.muted-note {
+  color: #94a3b8 !important;
+}
+
+.total-amount-row {
+  font-size: 1.1rem !important;
+}
+
+@media (max-width: 600px) {
+  .booking-field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .payment-info {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
