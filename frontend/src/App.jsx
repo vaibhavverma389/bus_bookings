@@ -12,10 +12,12 @@ import ManageUsers from "./pages/ManageUsers";
 import ManageBookings from "./pages/ManageBookings";
 import SearchResults from "./pages/SearchResults";
 import HomePage from "./pages/HomePage";
+import CoordinatorDashboard from "./pages/CoordinatorDashboard";
 
 import NavbarLanding from "./components/NavbarLanding";
 import NavbarUser from "./components/NavbarUser";
 import NavbarAdmin from "./components/NavbarAdmin";
+import NavbarCoordinator from "./components/NavbarCoordinator";
 
 /* ------------------- JWT Decode Function ------------------- */
 function decodeToken(token) {
@@ -53,6 +55,7 @@ function NavbarSelector() {
   }
 
   if (role === "admin") return <NavbarAdmin />;
+  if (role === "coordinator") return <NavbarCoordinator />;
   if (role === "user") return <NavbarUser />;
 
   return <NavbarLanding />;
@@ -79,6 +82,7 @@ function App() {
         <Route path="/admin/buses" element={<ManageBuses />} />
         <Route path="/admin/bookings" element={<ManageBookings />} />
         <Route path="/admin/users" element={<ManageUsers />} />
+        <Route path="/coordinator" element={<CoordinatorDashboard />} />
       </Routes>
     </BrowserRouter>
   );

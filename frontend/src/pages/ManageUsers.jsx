@@ -73,6 +73,7 @@ export default function ManageUsers() {
                 {editingUser && editingUser._id === user._id ? (
                   <select value={newRole} onChange={(e) => setNewRole(e.target.value)}>
                     <option value="user">User</option>
+                    <option value="coordinator">Coordinator</option>
                     <option value="admin">Admin</option>
                   </select>
                 ) : (

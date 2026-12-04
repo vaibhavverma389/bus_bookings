@@ -54,6 +54,8 @@ export default function Login() {
 
         if (response.data.role === "admin") {
           navigate("/admin");
+        } else if (response.data.role === "coordinator") {
+          navigate("/coordinator");
         } else {
           navigate("/user");
         }
