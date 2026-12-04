@@ -1,18 +1,24 @@
 import express from "express";
 import User from "../Models/User.js";
 import { protect, adminOnly } from "../Middleware/authMiddleware.js";
+import { updateRoleSchema, formatZodError } from "../validators/schemas.js";
 
 const router = express.Router();
 
 // Get all users (Admin only)
 router.get("/", protect, adminOnly, async (req, res) => {
-  const users = await User.find().select("-password");
+  const users = await User.find().select("-password").sort({ createdAt: -1 });
   res.json(users);
 });
 
 // Update user role (Admin only)
 router.put("/:id/role", protect, adminOnly, async (req, res) => {
-  const { role } = req.body;
+  const parsed = updateRoleSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ message: formatZodError(parsed.error) });
+  }
+
+  const { role } = parsed.data;
 
   const targetUser = await User.findById(req.params.id);
   if (!targetUser) return res.status(404).json({ message: "User not found" });
@@ -30,7 +36,9 @@ router.put("/:id/role", protect, adminOnly, async (req, res) => {
   targetUser.role = role;
   await targetUser.save();
 
-  res.json(targetUser);
+  const safeUser = targetUser.toObject();
+  delete safeUser.password;
+  res.json(safeUser);
 });
 
 // Delete user (Admin only)
