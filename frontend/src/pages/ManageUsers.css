@@ -4,7 +4,7 @@
   min-height: 100vh;
 }
 
-h2 {
+.manage-users-container h2 {
   font-weight: bold;
   margin-bottom: 24px;
 }
@@ -28,7 +28,7 @@ h2 {
   color: #fff;
 }
 
-.delete-btn {
+.manage-users-container .delete-btn {
   background: #f44336;
   color: #fff;
   border: none;
@@ -39,11 +39,11 @@ h2 {
   margin-left: 8px;
 }
 
-.delete-btn:hover {
+.manage-users-container .delete-btn:hover {
   background: #d32f2f;
 }
 
-.edit-btn {
+.manage-users-container .edit-btn {
   background: #2196f3;
   color: #fff;
   border: none;
@@ -54,11 +54,11 @@ h2 {
   margin-right: 8px;
 }
 
-.edit-btn:hover {
+.manage-users-container .edit-btn:hover {
   background: #1976d2;
 }
 
-.save-btn {
+.manage-users-container .save-btn {
   background: #4caf50;
   color: #fff;
   border: none;
@@ -69,11 +69,11 @@ h2 {
   margin-right: 8px;
 }
 
-.save-btn:hover {
+.manage-users-container .save-btn:hover {
   background: #388e3c;
 }
 
-.cancel-btn {
+.manage-users-container .cancel-btn {
   background: #9e9e9e;
   color: #fff;
   border: none;
@@ -83,6 +83,6 @@ h2 {
   font-size: 14px;
 }
 
-.cancel-btn:hover {
+.manage-users-container .cancel-btn:hover {
   background: #757575;
 }

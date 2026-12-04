@@ -59,7 +59,7 @@ export default function ManageBookings() {
             <th>Pickup Point</th>
             <th>Drop Point</th>
             <th>Amount</th>
-            <th>Mobile Number</th>
+            <th>Email</th>
             <th>Payment Status</th>            
           </tr>
         </thead>

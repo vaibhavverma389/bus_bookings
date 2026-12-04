@@ -4,7 +4,7 @@
   min-height: 100vh;
 }
 
-h2 {
+.manage-bookings-container h2 {
   font-weight: bold;
   margin-bottom: 24px;
 }
@@ -28,7 +28,7 @@ h2 {
   color: #fff;
 }
 
-.cancel-btn {
+.manage-bookings-container .cancel-btn {
   background: #f44336;
   color: #fff;
   border: none;
@@ -39,7 +39,7 @@ h2 {
   margin-left: 5px;
 }
 
-.cancel-btn:hover {
+.manage-bookings-container .cancel-btn:hover {
   background: #d32f2f;
 }
 
@@ -73,29 +73,31 @@ h2 {
   background: #f57c00;
 }
 
-.status {
+.manage-bookings-container .status {
   padding: 3px 8px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: bold;
+  text-transform: capitalize;
 }
 
-.status.pending {
+.manage-bookings-container .status.pending {
   background-color: #fff3cd;
   color: #856404;
 }
 
-.status.verified {
+.manage-bookings-container .status.paid,
+.manage-bookings-container .status.verified {
   background-color: #d4edda;
   color: #155724;
 }
 
-.status.rejected {
+.manage-bookings-container .status.rejected {
   background-color: #f8d7da;
   color: #721c24;
 }
 
-.delete-btn {
+.manage-bookings-container .delete-btn {
   background: #dc3545;
   color: #fff;
   border: none;
@@ -106,6 +108,6 @@ h2 {
   margin-left: 5px;
 }
 
-.delete-btn:hover {
+.manage-bookings-container .delete-btn:hover {
   background: #c82333;
 }

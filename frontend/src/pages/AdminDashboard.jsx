@@ -7,7 +7,6 @@ export default function AdminDashboard() {
     { emoji: "🚌", title: "Manage Buses", desc: "Add, edit, or remove buses", link: "/admin/buses" },
     { emoji: "⏰", title: "Manage Bookings", desc: "View and manage all bookings", link: "/admin/bookings" },
     { emoji: "🛡️", title: "Manage Users", desc: "View and manage user accounts", link: "/admin/users" },
-    { emoji: "⭐", title: "Reports", desc: "Generate booking and revenue reports", link: "/admin/reports" },
   ];
 
   return (
