@@ -114,8 +114,20 @@ export default function BookBus() {
     }
   };
 
-  if (loading) return <div>Loading...</div>;
-  if (!bus) return <div>Bus not found</div>;
+  if (loading) {
+    return (
+      <div className="book-bus-container">
+        <p className="book-bus-status-msg">Loading bus details...</p>
+      </div>
+    );
+  }
+  if (!bus) {
+    return (
+      <div className="book-bus-container">
+        <p className="book-bus-status-msg">Bus not found</p>
+      </div>
+    );
+  }
 
   const totalAmount = selectedSeats.length * bus.fare;
 
@@ -148,9 +160,15 @@ export default function BookBus() {
           </div>
 
           <div className="seat-legend">
-            <span><div className="seat available"></div> Available</span>
-            <span><div className="seat selected"></div> Selected</span>
-            <span><div className="seat booked"></div> Booked</span>
+            <span className="legend-item">
+              <span className="seat available" aria-hidden="true" /> Available
+            </span>
+            <span className="legend-item">
+              <span className="seat selected" aria-hidden="true" /> Selected
+            </span>
+            <span className="legend-item">
+              <span className="seat booked" aria-hidden="true" /> Booked
+            </span>
           </div>
         </div>
 

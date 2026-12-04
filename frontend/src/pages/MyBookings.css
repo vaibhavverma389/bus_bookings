@@ -35,7 +35,10 @@
 .mybookings-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
 .mybookings-card {
@@ -59,24 +62,28 @@
   color: #4facfe;
 }
 
-.status {
-  padding: 3px 8px;
+.mybookings-container .status {
+  padding: 3px 10px;
   border-radius: 12px;
   font-size: 12px;
   font-weight: bold;
+  text-transform: capitalize;
+  display: inline-block;
+  margin-left: 6px;
 }
 
-.status.pending {
+.mybookings-container .status.pending {
   background-color: #fff3cd;
   color: #856404;
 }
 
-.status.verified {
+.mybookings-container .status.paid,
+.mybookings-container .status.verified {
   background-color: #d4edda;
   color: #155724;
 }
 
-.status.rejected {
+.mybookings-container .status.rejected {
   background-color: #f8d7da;
   color: #721c24;
 }

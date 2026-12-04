@@ -75,7 +75,7 @@ export default function UserDashboard() {
   };
 
   return (
-    <div className="background-img">
+    <div className="user-dashboard background-img">
       <div className="overlay" />
       <div className="dashboard-content">
         <h2>Welcome, {user ? user.name : "User"}!</h2>

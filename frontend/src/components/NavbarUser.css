@@ -1,20 +1,22 @@
 /* NavbarUser.css — professional styling for user navigation */
 
 .navbar-user {
-  background: rgba(255, 255, 255, 0.05); /* almost transparent */
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  position: fixed; /* make it overlay the page */
+  background: rgba(11, 18, 36, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: fixed;
   top: 0;
   left: 0;
-  width: 95%;
+  width: 100%;
+  box-sizing: border-box;
   z-index: 100;
-  padding: 1.2rem 3rem;
+  padding: 1rem 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .navbar-user-left {
@@ -88,4 +90,26 @@
 .navbar-user-logout-link:focus {
   outline: none;
   box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.5); /* Focus effect */
+}
+
+@media (max-width: 720px) {
+  .navbar-user {
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .navbar-user-title {
+    font-size: 1.2rem;
+  }
+
+  .navbar-user-right {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .navbar-user-link,
+  .navbar-user-logout-link {
+    padding: 6px 8px;
+    font-size: 0.88rem;
+  }
 }

@@ -18,7 +18,13 @@ export default function NavbarUser() {
         <Link to="/user" className="navbar-user-link">Dashboard</Link>
         <Link to="/profile" className="navbar-user-link">Profile</Link>
         <Link to="/my-bookings" className="navbar-user-link">My Bookings</Link>
-        <Link to="/" className="navbar-user-logout-link">Logout</Link>
+        <Link
+          to="/"
+          className="navbar-user-logout-link"
+          onClick={() => localStorage.removeItem("token")}
+        >
+          Logout
+        </Link>
       </div>
     </nav>
   );

@@ -72,7 +72,7 @@ html {
 }
 
 /* ---------- HERO SECTION ---------- */
-.background-img {
+.homepage .background-img {
   position: relative;
   min-height: 100vh;
   width: 100%;
@@ -87,7 +87,7 @@ html {
   overflow: hidden;
 }
 
-.overlay {
+.homepage .overlay {
   position: absolute;
   inset: 0;
   background:
@@ -899,7 +899,7 @@ html {
 }
 
 @media (max-width: 640px) {
-  .background-img {
+  .homepage .background-img {
     padding: 104px 16px 56px;
   }
 

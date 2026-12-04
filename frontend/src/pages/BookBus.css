@@ -1,32 +1,24 @@
-/* ================= GLOBAL RESET ================= */
-* {
-  box-sizing: border-box;
-}
-
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  overflow-x: hidden;
-  background: #000; /* fallback */
-  font-family: Arial, sans-serif;
-}
-
 /* ================= BOOK BUS CONTAINER ================= */
 .book-bus-container {
   position: relative;
-  min-height: 100%;
+  min-height: 100vh;
   width: 100%;
   display: flex;
   flex-direction: column;
-  padding: 100px 16px 40px;
+  padding: 112px 16px 40px;
+  background-color: #0b1224;
   background-image: url('../uploads/bus-background.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: scroll; /* IMPORTANT */
+}
+
+.book-bus-status-msg {
+  color: #ffffff;
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 40px;
 }
 
 /* ================= DARK OVERLAY ================= */
@@ -165,12 +157,23 @@ html, body {
 
 /* ================= PAYMENT SECTION ================= */
 .payment-section {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 12px;
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 24px;
+  border-radius: 14px;
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.payment-section p {
+  color: #e2e8f0;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.payment-section strong {
+  color: #4facfe;
 }
 
 .payment-info {

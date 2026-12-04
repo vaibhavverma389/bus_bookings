@@ -19,7 +19,13 @@ export default function NavbarAdmin() {
         <Link to="/admin/buses" className="navbar-admin-link">Buses</Link>
         <Link to="/admin/bookings" className="navbar-admin-link">Bookings</Link>
         <Link to="/admin/users" className="navbar-admin-link">Users</Link>
-        <Link to="/" className="navbar-admin-logout-link">Logout</Link>
+        <Link
+          to="/"
+          className="navbar-admin-logout-link"
+          onClick={() => localStorage.removeItem("token")}
+        >
+          Logout
+        </Link>
       </div>
     </nav>
   );
