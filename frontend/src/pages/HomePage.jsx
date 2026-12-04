@@ -314,7 +314,7 @@ export default function HomePage() {
                     : isSelected
                     ? "seat-selected"
                     : "seat-available";
-                  const aisleClass = index % 4 === 1 ? "seat-aisle-left" : "";
+                  const aisleClass = index % 4 === 2 ? "seat-after-aisle" : "";
 
                   return (
                     <button
