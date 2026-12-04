@@ -342,28 +342,54 @@ test("Confirming an already-confirmed order (webhook/verify retry) is idempotent
 });
 
 test("Express app sets Helmet security headers and rate-limits login attempts", async () => {
-  const server = app.listen(0);
-  await new Promise((resolve) => server.once("listening", resolve));
-  const { port } = server.address();
+  const { PassThrough } = await import("node:stream");
+  const { IncomingMessage, ServerResponse } = await import("node:http");
 
-  try {
-    let lastRes = null;
-    for (let i = 0; i < 16; i += 1) {
-      lastRes = await fetch(`http://127.0.0.1:${port}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: "", password: "" }),
-      });
-      if (i === 0) {
-        assert.equal(
-          lastRes.headers.get("x-content-type-options"),
-          "nosniff"
-        );
-        assert.equal(lastRes.status, 400);
-      }
+  const runExpressRequest = (ip, bodyObj) =>
+    new Promise((resolve) => {
+      const socket = new PassThrough();
+      socket.remoteAddress = ip;
+      const req = new IncomingMessage(socket);
+      req.method = "POST";
+      req.url = "/api/auth/login";
+      const payload = Buffer.from(JSON.stringify(bodyObj), "utf8");
+      req.headers = {
+        "content-type": "application/json",
+        "content-length": String(payload.length),
+      };
+      req.push(payload);
+      req.push(null);
+
+      const res = new ServerResponse(req);
+      const chunks = [];
+      const origWrite = res.write.bind(res);
+      const origEnd = res.end.bind(res);
+      res.write = (chunk, ...args) => {
+        if (chunk) chunks.push(Buffer.from(chunk));
+        return origWrite(chunk, ...args);
+      };
+      res.end = (chunk, ...args) => {
+        if (chunk) chunks.push(Buffer.from(chunk));
+        resolve({
+          status: res.statusCode,
+          headers: res.getHeaders(),
+          body: Buffer.concat(chunks).toString("utf8"),
+        });
+        return origEnd(chunk, ...args);
+      };
+      app(req, res);
+    });
+
+  let lastRes = null;
+  for (let i = 0; i < 16; i += 1) {
+    lastRes = await runExpressRequest("203.0.113.42", {
+      email: "",
+      password: "",
+    });
+    if (i === 0) {
+      assert.equal(lastRes.headers["x-content-type-options"], "nosniff");
+      assert.equal(lastRes.status, 400);
     }
-    assert.equal(lastRes.status, 429);
-  } finally {
-    await new Promise((resolve) => server.close(resolve));
   }
+  assert.equal(lastRes.status, 429);
 });
